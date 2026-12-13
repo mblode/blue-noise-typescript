@@ -199,7 +199,9 @@ class FFT {
     for (let i = 0; i < this.size; i++) {
       const j = this.bitReversedIndices[i];
       if (i < j) {
-        [data[i], data[j]] = [data[j], data[i]];
+        const swapped = data[i];
+        data[i] = data[j];
+        data[j] = swapped;
       }
     }
 
@@ -380,7 +382,7 @@ export class BlueNoiseGenerator {
       throw new Error("Width and height must be positive");
     }
     if (!(Number.isInteger(config.width) && Number.isInteger(config.height))) {
-      throw new Error("Width and height must be integers");
+      throw new TypeError("Width and height must be integers");
     }
     if (config.sigma !== undefined && config.sigma <= 0) {
       throw new Error("Sigma must be positive");
