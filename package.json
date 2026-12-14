@@ -17,7 +17,7 @@
   "scripts": {
     "changeset": "changeset",
     "changeset:version": "changeset version",
-    "release": "changeset publish",
+    "release": "npm run build && changeset publish",
     "build": "tsc",
     "start": "tsx src/cli.ts",
     "dither": "tsx src/cli.ts",
